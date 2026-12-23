@@ -18,9 +18,9 @@ const nextConfig: NextConfig = {
         async headers() {
           return [
             {
-              // Static media is not content-hashed, so revalidate daily rather than pinning it forever.
+              // Static media is not content-hashed, so revalidate monthly rather than pinning it forever.
               source: "/assets/:path*",
-              headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+              headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" }],
             },
             {
               source: "/llms.txt",

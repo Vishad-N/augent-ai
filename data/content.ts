@@ -105,7 +105,7 @@ export const solutionsSection = {
   heading: { before: "AuGENT Brings ", accent: "Structure to Enterprise AI" },
   subtitle:
     "From knowledge retrieval to decision execution all within a governed, scalable platform designed for enterprise environments.",
-  background: `${A}/solutions-bg.png`,
+  background: `${A}/solutions-bg.webp`,
 };
 
 export const solutions = [
@@ -172,12 +172,12 @@ export const coreCapabilities = [
   {
     title: "Evaluation Module",
     description: "semantic scoring, groundedness, Precision@k, MRR, Faithfulness",
-    image: `${A}/capabilities/evaluation.png`,
+    image: `${A}/capabilities/evaluation.webp`,
   },
   {
     title: "Enterprise Security",
     description: "SSO, RBAC, OAuth2, Key Vault, VNet, AES-256, PII redaction",
-    image: `${A}/capabilities/security.png`,
+    image: `${A}/capabilities/security.webp`,
   },
   {
     title: "Observability & DevOps",
