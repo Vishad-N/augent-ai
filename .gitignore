@@ -36,3 +36,6 @@ Connect the CTA / “Schedule a Demo” form on this page only to Formspree (or 
 - Short comment or README note on which env variable to set.
 
 Implement lead capture for this page’s CTA form only via Formspree or Getform.
+# deploy output
+/deploy.zip
+.env.production

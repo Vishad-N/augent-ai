@@ -1,0 +1,55 @@
+# Apache config for SiteGround (static Next.js export). Upload to public_html/.htaccess
+
+# --- Force HTTPS ---
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Pretty URLs: /privacy-policy -> /privacy-policy/ (trailingSlash export) ---
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [L,R=301]
+
+ErrorDocument 404 /404.html
+Options -Indexes
+
+# --- MIME types ---
+AddType text/plain .txt
+AddDefaultCharset UTF-8
+AddType application/manifest+json .webmanifest
+AddType image/svg+xml .svg
+AddType application/zip .lottie
+
+# --- Compression ---
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# --- Caching ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+  # /_next/static/* is content-hashed
+  ExpiresByType image/svg+xml "access plus 1 day"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <IfModule mod_rewrite.c>
+    RewriteRule ^_next/static/ - [E=IMMUTABLE:1]
+  </IfModule>
+  Header set Cache-Control "public, max-age=31536000, immutable" env=IMMUTABLE
+  # Static media is not content-hashed: revalidate daily
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+  </If>
+
+  # --- Security headers ---
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>

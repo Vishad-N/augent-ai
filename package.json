@@ -6,6 +6,7 @@
     "dev": "node --max-old-space-size=2048 node_modules/next/dist/bin/next dev",
     "build": "next build",
     "start": "next start",
+    "deploy:zip": "next build && node -e \"require('child_process').execSync('powershell -NoProfile -Command Compress-Archive -Path out/* -DestinationPath deploy.zip -Force',{stdio:'inherit'})\"",
     "lint": "next lint",
     "test:e2e": "playwright test"
   },
